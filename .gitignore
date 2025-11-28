@@ -1,0 +1,19 @@
+# .gitignore
+
+# Editor swap/backup files
+*.swp
+*.swo
+*.bak
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Local generated backups
+*.backup-*
+
+# gitignore by glob (e.g. secret.gitignore.md)
+*.gitignore.*

@@ -1,50 +1,41 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: template → 1.0.0
+- Modified principles: Placeholder principles replaced with Code Quality & Maintainability; Testing Discipline & Traceability; User Experience Consistency; Security & Privacy by Default; Operational Reliability & Observability
+- Added sections: Engineering Standards & Constraints; Development Workflow & Quality Gates
+- Removed sections: None
+- Templates requiring updates: .specify/templates/plan-template.md ✅; .specify/templates/spec-template.md ✅; .specify/templates/tasks-template.md ✅
+- Follow-up TODOs: None
+-->
+# AD to Local Group Sync Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Code Quality & Maintainability (Non-negotiable)
+Keep modules small, cohesive, and readable; prefer clarity over cleverness. Follow repository formatting (.editorconfig) and enforce lint/format checks as blocking. Eliminate dead code, unused flags, and unexplained TODOs. Minimize dependencies, document rationale for new ones, and keep interfaces stable and predictable.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Testing Discipline & Traceability
+Design and implement tests before or alongside any new behavior. Every user story must be independently testable with named test artifacts mapped to acceptance criteria. Critical paths require deterministic unit tests plus integration or contract coverage when crossing boundaries. Failing tests must exist before fixes; no merge without repeatable automated tests for changed behavior.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. User Experience Consistency
+Keep user interactions consistent across commands, flags, responses, and error handling. Provide clear, actionable messages and defaults; avoid surprising breaking changes. Update quickstart, docs, and examples with every user-facing change. Respect accessibility and localization considerations where applicable; favor explicit, discoverable flows over hidden behavior.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Security & Privacy by Default
+Design for least privilege and minimal data exposure. Store secrets outside the repository; never log sensitive data. Validate and sanitize all inputs and external data. Pin and review dependencies; remove or patch vulnerable components quickly. Add auditing/trace logs for security-relevant events and handle errors without leaking sensitive context.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Operational Reliability & Observability
+Instrument critical paths with structured logs and health signals. Handle failure modes explicitly with fail-safe defaults and graceful degradation. Keep configuration explicit and documented; avoid hidden environment coupling. Measure performance baselines and regressions; rollback plans are required for impactful changes.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Engineering Standards & Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+UTF-8, LF endings, and final newlines are required. Default to 2-space indentation. Scripts must be POSIX/Bash compatible with `function_next_line=true`. Prefer composable modules with clear interfaces and documented contracts. Keep feature directories numbered (`NNN-short-name`) and remove placeholder content when instantiating templates. Infrastructure, security, and UX decisions must be documented in the relevant spec/plan/tasks artifacts.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow & Quality Gates
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Constitution check gates planning: identify testing approach per user story, UX consistency strategy, security controls (secrets handling, input validation), and operational observability for critical flows. Run static checks (`bash -n`, `shellcheck` if available) on scripts. Each PR must map changes to user stories, list tests executed (and their outcomes), and confirm docs/quickstart updates for user-facing changes. No feature is complete without updated tasks.md reflecting independent testability and any security/UX implications.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes other workflow guidance. Amendments require: (1) proposal documenting rationale and impacts, (2) review/approval by maintainers, and (3) updates to affected templates and runtime guidance. Versioning uses Semantic Versioning: MAJOR for removals or incompatible governance changes; MINOR for new principles/sections or material expansions; PATCH for clarifications. Compliance is reviewed in every plan/spec/tasks artifact and code review; deviations need written justification in the plan under Complexity Tracking. Review cadence: revisit constitution at least quarterly or when a material principle change is proposed.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-11-29 | **Last Amended**: 2025-11-29

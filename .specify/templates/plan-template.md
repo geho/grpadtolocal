@@ -31,7 +31,11 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Code quality: Declare module boundaries, lint/format enforcement, and dependency rationale.
+- Testing: Define tests per user story (unit/contract/integration) and commit to writing failing tests before fixes.
+- UX consistency: Specify user-facing interfaces (flags, responses, errors) and plan doc/quickstart updates.
+- Security: Describe secrets handling, input validation, privilege boundaries, and dependency risk mitigation.
+- Operational reliability: Identify required logging/metrics/health signals and rollback plans for risky changes.
 
 ## Project Structure
 

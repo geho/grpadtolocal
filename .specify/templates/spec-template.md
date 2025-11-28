@@ -20,6 +20,8 @@
   - Demonstrated to users independently
 -->
 
+For each story, state the automated test types you will deliver (unit, contract, integration) and the UX/Security expectations that must not regress.
+
 ### User Story 1 - [Brief Title] (Priority: P1)
 
 [Describe this user journey in plain language]
@@ -74,6 +76,8 @@
 
 - What happens when [boundary condition]?
 - How does system handle [error scenario]?
+- How are security or privacy-sensitive flows protected under failure?
+- What UX defaults prevent user confusion when inputs are invalid?
 
 ## Requirements *(mandatory)*
 
@@ -99,6 +103,13 @@
 
 - **[Entity 1]**: [What it represents, key attributes without implementation]
 - **[Entity 2]**: [What it represents, relationships to other entities]
+
+### Quality, UX, Security, and Reliability Requirements *(mandatory)*
+
+- **NFR-001**: Code must meet [lint/format/complexity] constraints and document any deviations.
+- **NFR-002**: UX must stay consistent with existing commands/flows; update quickstart and examples when behavior changes.
+- **NFR-003**: Inputs must be validated and sanitized; secrets/configuration remain outside the repository.
+- **NFR-004**: Define observability for critical paths (logs/metrics/health) and performance thresholds or rollback criteria.
 
 ## Success Criteria *(mandatory)*
 

@@ -30,3 +30,10 @@
 - Use concise, imperative commit messages; include the feature number when applicable (e.g., `004: add plan template fields`).
 - In PRs, describe purpose, list touched artifacts (templates/prompts/scripts), note commands run (prereq checks, shell lint), and call out any remaining placeholders or constitution changes.
 - Link related issues/feature branches; add screenshots/snippets only when they clarify template or prompt changes.
+
+## Active Technologies
+- Python 3.11 + argparse (stdlib), ldap3 for AD queries with nested group resolution, gssapi/kerberos auth via system keytab or ticket cache, subprocess for local group commands, pathlib/typing. (001-ad-group-sync)
+- Local configuration file (e.g., YAML/JSON) for saved mappings; no DB. (001-ad-group-sync)
+
+## Recent Changes
+- 001-ad-group-sync: Added Python 3.11 + argparse (stdlib), ldap3 for AD queries with nested group resolution, gssapi/kerberos auth via system keytab or ticket cache, subprocess for local group commands, pathlib/typing.

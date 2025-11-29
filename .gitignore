@@ -17,3 +17,18 @@ logs/
 
 # gitignore by glob (e.g. secret.gitignore.md)
 *.gitignore.*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+dist/
+build/
+*.egg-info/
+.venv/
+venv/
+
+# IDE/editor
+.vscode/
+.idea/

@@ -1,0 +1,5 @@
+ldap3
+gssapi
+kerberos
+pyyaml
+pytest

@@ -34,6 +34,8 @@
 ## Active Technologies
 - Python 3.11 + argparse (stdlib), ldap3 for AD queries with nested group resolution, gssapi/kerberos auth via system keytab or ticket cache, subprocess for local group commands, pathlib/typing. (001-ad-group-sync)
 - Local configuration file (e.g., YAML/JSON) for saved mappings; no DB. (001-ad-group-sync)
+- Python 3.11+ (existing CLI); Markdown docs with mermaid diagrams. + Markdown, mermaid (rendered by GitHub/MD viewers); existing runtime deps (ldap3, gssapi, kerberos, pyyaml). (003-docs-refresh)
+- Docs in repo (`README.md`, `docs/`). (003-docs-refresh)
 
 ## Recent Changes
 - 001-ad-group-sync: Added Python 3.11 + argparse (stdlib), ldap3 for AD queries with nested group resolution, gssapi/kerberos auth via system keytab or ticket cache, subprocess for local group commands, pathlib/typing.

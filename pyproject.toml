@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grpadtolocal"
+version = "0.1.0"
+description = "CLI to sync Active Directory group membership to local groups with apply/preview modes."
+requires-python = ">=3.11"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "AD to Local Group Sync Maintainers" }]
+dependencies = [
+  "ldap3",
+  "gssapi",
+  "kerberos",
+  "pyyaml",
+]
+license-files = ["LICENSE"]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "build",
+]
+
+[project.scripts]
+grpadtolocal = "grpadtolocal.cli.main:main"
+
+[tool.setuptools.packages.find]
+include = ["grpadtolocal*"]

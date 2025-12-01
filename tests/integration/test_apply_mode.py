@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from src.sync.apply import apply_sync, build_commands
+from grpadtolocal.sync.apply import apply_sync, build_commands
 
 
 class DummyRunner:
@@ -16,8 +16,8 @@ class DummyRunner:
 
 def test_apply_mode_executes_expected_commands(monkeypatch):
     # Stub local group state
-    monkeypatch.setattr("src.sync.apply.get_group_members", lambda group: {"user2"})
-    monkeypatch.setattr("src.sync.apply.group_exists", lambda group: True)
+    monkeypatch.setattr("grpadtolocal.sync.apply.get_group_members", lambda group: {"user2"})
+    monkeypatch.setattr("grpadtolocal.sync.apply.group_exists", lambda group: True)
 
     runner = DummyRunner()
     apply_sync("localgroup", {"user1", "user2"}, extras={"extra1"}, runner=runner)
@@ -31,6 +31,6 @@ def test_apply_mode_executes_expected_commands(monkeypatch):
 
 
 def test_build_commands_creates_group_when_missing(monkeypatch):
-    monkeypatch.setattr("src.sync.apply.group_exists", lambda group: False)
+    monkeypatch.setattr("grpadtolocal.sync.apply.group_exists", lambda group: False)
     cmds = build_commands("localgroup", {"user1"}, {"user2"})
     assert cmds[0] == ["groupadd", "localgroup"]

@@ -1,6 +1,6 @@
 import pytest
 
-from src.cli.main import parse_args
+from grpadtolocal.cli.main import parse_args
 
 
 def test_requires_sources_and_target():

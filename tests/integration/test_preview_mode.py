@@ -1,17 +1,17 @@
 import pytest
 
-from src.cli import main as cli_main
+from grpadtolocal.cli import main as cli_main
 
 
 def test_preview_mode_does_not_call_apply(monkeypatch, capsys):
-    monkeypatch.setattr("src.cli.main.build_connection", lambda *args, **kwargs: object())
-    monkeypatch.setattr("src.cli.main.fetch_group_members", lambda conn, sources: {"user1"})
-    monkeypatch.setattr("src.cli.main.get_group_members", lambda target: set())
+    monkeypatch.setattr("grpadtolocal.cli.main.build_connection", lambda *args, **kwargs: object())
+    monkeypatch.setattr("grpadtolocal.cli.main.fetch_group_members", lambda conn, sources: {"user1"})
+    monkeypatch.setattr("grpadtolocal.cli.main.get_group_members", lambda target: set())
 
     def fake_apply(*args, **kwargs):
         raise AssertionError("apply should not be called in preview mode")
 
-    monkeypatch.setattr("src.cli.main.apply_sync", fake_apply)
+    monkeypatch.setattr("grpadtolocal.cli.main.apply_sync", fake_apply)
 
     exit_code = cli_main.main(
         [

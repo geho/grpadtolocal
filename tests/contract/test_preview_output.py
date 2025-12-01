@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from src.cli.main import main
+from grpadtolocal.cli.main import main
 
 
 class DummyConn:
@@ -15,12 +15,12 @@ class DummyConn:
 
 def test_preview_outputs_add_and_remove_commands(monkeypatch, capsys):
     # Fake AD fetch returns user1/user2
-    monkeypatch.setattr("src.cli.main.build_connection", lambda *args, **kwargs: DummyConn({"user1", "user2"}))
-    monkeypatch.setattr("src.cli.main.fetch_group_members", lambda conn, sources: {"user1", "user2"})
+    monkeypatch.setattr("grpadtolocal.cli.main.build_connection", lambda *args, **kwargs: DummyConn({"user1", "user2"}))
+    monkeypatch.setattr("grpadtolocal.cli.main.fetch_group_members", lambda conn, sources: {"user1", "user2"})
     # Local group has only user1
-    monkeypatch.setattr("src.cli.main.get_group_members", lambda target: {"user1"})
+    monkeypatch.setattr("grpadtolocal.cli.main.get_group_members", lambda target: {"user1"})
     # Avoid touching real apply
-    monkeypatch.setattr("src.cli.main.apply_sync", lambda *args, **kwargs: (_ for _ in ()).throw(RuntimeError("should not apply")))
+    monkeypatch.setattr("grpadtolocal.cli.main.apply_sync", lambda *args, **kwargs: (_ for _ in ()).throw(RuntimeError("should not apply")))
 
     exit_code = main(
         [
@@ -40,10 +40,10 @@ def test_preview_outputs_add_and_remove_commands(monkeypatch, capsys):
 
 
 def test_preview_reports_no_changes_when_synced(monkeypatch, capsys):
-    monkeypatch.setattr("src.cli.main.build_connection", lambda *args, **kwargs: DummyConn(set()))
-    monkeypatch.setattr("src.cli.main.fetch_group_members", lambda conn, sources: {"user1"})
-    monkeypatch.setattr("src.cli.main.get_group_members", lambda target: {"user1"})
-    monkeypatch.setattr("src.cli.main.build_commands", lambda target, add, remove: [])
+    monkeypatch.setattr("grpadtolocal.cli.main.build_connection", lambda *args, **kwargs: DummyConn(set()))
+    monkeypatch.setattr("grpadtolocal.cli.main.fetch_group_members", lambda conn, sources: {"user1"})
+    monkeypatch.setattr("grpadtolocal.cli.main.get_group_members", lambda target: {"user1"})
+    monkeypatch.setattr("grpadtolocal.cli.main.build_commands", lambda target, add, remove: [])
     exit_code = main(
         [
             "--sources",

@@ -1,7 +1,7 @@
 import subprocess
 from typing import Callable, Iterable, List, Sequence, Set
 
-from src.sync.local_groups import get_group_members, group_exists
+from grpadtolocal.sync.local_groups import get_group_members, group_exists
 
 
 def build_commands(target_group: str, to_add: Iterable[str], to_remove: Iterable[str]) -> List[List[str]]:

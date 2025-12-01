@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from src.config.io import load_config, save_config
+from grpadtolocal.config.io import load_config, save_config
 
 
 def test_save_and_load_yaml(tmp_path: Path):

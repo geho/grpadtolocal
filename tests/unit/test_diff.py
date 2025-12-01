@@ -1,4 +1,4 @@
-from src.sync.diff import compute_diff
+from grpadtolocal.sync.diff import compute_diff
 
 
 def test_compute_diff_adds_and_removes():

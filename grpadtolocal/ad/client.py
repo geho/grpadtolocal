@@ -2,7 +2,7 @@ from typing import Iterable, Optional, Set
 
 from ldap3 import BASE, Connection
 
-from src.ad.groups import resolve_nested_group_members
+from grpadtolocal.ad.groups import resolve_nested_group_members
 
 
 def _lookup_account_name(conn: Connection, dn: str, account_attr: str) -> Optional[str]:

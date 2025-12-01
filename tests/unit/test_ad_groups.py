@@ -1,6 +1,6 @@
 import pytest
 
-from src.ad.groups import GroupResolutionError, resolve_nested_group_members
+from grpadtolocal.ad.groups import GroupResolutionError, resolve_nested_group_members
 
 
 class FakeEntry:

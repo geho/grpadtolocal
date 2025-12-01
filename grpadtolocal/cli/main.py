@@ -3,15 +3,15 @@ import logging
 import sys
 from typing import List, Optional
 
-from src.ad.auth import AuthenticationError, build_connection
-from src.ad.client import fetch_group_members
-from src.config.io import load_config, save_config
-from src.sync.apply import apply_sync, build_commands, desired_members_with_extras
-from src.sync.local_groups import get_group_members
-from src.sync.preview import render_commands
-from src.utils.lock import FileLock, LockAcquisitionError
+from grpadtolocal.ad.auth import AuthenticationError, build_connection
+from grpadtolocal.ad.client import fetch_group_members
+from grpadtolocal.config.io import load_config, save_config
+from grpadtolocal.sync.apply import apply_sync, build_commands, desired_members_with_extras
+from grpadtolocal.sync.local_groups import get_group_members
+from grpadtolocal.sync.preview import render_commands
+from grpadtolocal.utils.lock import FileLock, LockAcquisitionError
 
-from src.utils.logging import setup_logging
+from grpadtolocal.utils.logging import setup_logging
 
 
 def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:

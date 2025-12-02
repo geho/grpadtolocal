@@ -9,7 +9,7 @@
 ## Setup
 
 ```bash
-python -m pip install --break-system-packages -r requirements.txt  # or use venv with system site packages
+python -m pip install -r requirements.txt  # or use venv with system site packages
 # If kerberos build fails due to missing krb5-config, use krb5-config.mit or add a symlink named krb5-config into PATH.
 ```
 
